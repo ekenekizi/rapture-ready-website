@@ -159,7 +159,14 @@
 
 .reader-column h1 {
   margin: 20px 0;
-  font: clamp(40px, 4vw, 62px)/1.12 var(--font-libre-caslon);
+  font:
+    700 clamp(32px, 3.6vw, 52px)/1.15 "Times New Roman",
+    Times,
+    "Liberation Serif",
+    serif;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
 }
 
 .reader-save-status {
@@ -171,7 +178,7 @@
 }
 
 .reader-prose {
-  font-family: Georgia, serif;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
   font-size: var(--reader-font-size, 20px);
   line-height: var(--reader-line-height, 1.9);
   overflow-wrap: break-word;
@@ -184,7 +191,11 @@
 
 .reader-prose h2 {
   margin: 40px 0 20px;
-  font: 34px/1.25 var(--font-libre-caslon);
+  font:
+    700 1.4em/1.25 "Times New Roman",
+    Times,
+    "Liberation Serif",
+    serif;
   scroll-margin-top: 100px;
 }
 
@@ -364,7 +375,7 @@
   }
 
   .reader-column h1 {
-    font-size: 42px;
+    font-size: clamp(28px, 7vw, 38px);
   }
 
   .reader-settings {
@@ -382,4 +393,29 @@
   .reader-progress-track > span {
     transition: none;
   }
+}
+
+/* Typography recovered from the original ebook, independent of reader themes. */
+.reader-prose em {
+  font-style: italic;
+}
+.reader-prose strong {
+  font-weight: 700;
+}
+.reader-prose .book-font-sans {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.reader-prose .book-text-small {
+  font-size: 0.85em;
+}
+.reader-prose .book-text-large {
+  font-size: 1.2em;
+}
+.reader-prose .reader-drop-cap::first-letter {
+  float: left;
+  font-size: 3.8em;
+  line-height: 0.8;
+  margin: 0.08em 0.06em 0 0;
+  font-style: normal;
+  font-weight: 400;
 }

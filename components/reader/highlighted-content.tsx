@@ -1,9 +1,10 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { BookBlock } from "@/lib/books/rapture-ready";
 import { useHighlights, addHighlight } from "@/lib/highlight-storage";
-import { getHighlightPieces, scrollToHighlight } from "@/lib/highlights";
+import { scrollToHighlight } from "@/lib/highlights";
+import { BookPassage } from "@/components/reader/book-passage";
 import { captureSelection } from "@/lib/highlight-selection";
 
 type HighlightedContentProps = {
@@ -128,26 +129,13 @@ export function HighlightedContent({
           const Tag = block.type === "heading" ? "h2" : "p";
 
           return (
-            <Tag key={block.id} id={block.id} data-block-id={block.id}>
-              {getHighlightPieces(block.id, block.text, sectionHighlights).map(
-                (piece) =>
-                  piece.highlighted ? (
-                    <mark key={piece.start} className="reader-highlight">
-                      {piece.anchors.map((id) => (
-                        <span
-                          key={id}
-                          id={`highlight-${id}`}
-                          className="highlight-anchor"
-                          aria-hidden="true"
-                        />
-                      ))}
-
-                      {piece.text}
-                    </mark>
-                  ) : (
-                    <Fragment key={piece.start}>{piece.text}</Fragment>
-                  ),
-              )}
+            <Tag
+              key={block.id}
+              id={block.id}
+              data-block-id={block.id}
+              className={block.dropCap ? "reader-drop-cap" : undefined}
+            >
+              <BookPassage block={block} highlights={sectionHighlights} />
             </Tag>
           );
         })}
@@ -183,7 +171,11 @@ export function HighlightedContent({
         </div>
       )}
 
-      <p className={message ? "highlight-toast" : "sr-only"} role="status" aria-live="polite">
+      <p
+        className={message ? "highlight-toast" : "sr-only"}
+        role="status"
+        aria-live="polite"
+      >
         {message}
         {temporaryOnly
           ? " Browser storage unavailable; highlights are kept for this visit."
